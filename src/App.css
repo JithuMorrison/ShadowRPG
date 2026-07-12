@@ -1,0 +1,49 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #0a0a0f; width: 100%; height: 100%; overflow: hidden; }
+
+.root { position: relative; width: 100vw; height: 100vh; }
+
+.game-canvas {
+  display: block; position: absolute; inset: 0; width: 100%; height: 100%;
+  image-rendering: pixelated; image-rendering: crisp-edges;
+  outline: none; cursor: crosshair;
+}
+
+/* ── HUD buttons ─────────────────────────────────────────────────────────── */
+.build-btn {
+  position: fixed; bottom: 16px; right: 16px;
+  width: 52px; height: 52px; border-radius: 12px;
+  border: 2px solid rgba(0,0,0,0.4); background: #f9a825; color: #000;
+  font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background 0.12s, transform 0.1s; z-index: 100;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.7); user-select: none;
+}
+.build-btn:hover  { background: #fbc02d; transform: scale(1.06); }
+.build-btn.open   { background: #c62828; color: #fff; }
+.build-btn:active { transform: scale(0.95); }
+
+.hud-btn {
+  position: fixed; width: 44px; height: 44px; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.15); background: rgba(10,10,20,0.85);
+  color: #fff; font-size: 20px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.12s; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+.hud-btn:hover { background: rgba(255,255,255,0.1); transform: scale(1.05); }
+
+.inv-btn-ui    { bottom: 76px; right: 16px; }
+.skills-btn-ui { bottom: 128px; right: 16px; }
+.shop-btn-ui   { bottom: 180px; right: 16px; }
+.map-btn-ui    { bottom: 232px; right: 16px; }
+
+/* ── Loading overlay ─────────────────────────────────────────────────────── */
+.overlay {
+  position: fixed; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 14px;
+  background: rgba(0,0,0,0.9); color: #ccc; font: 14px monospace; z-index: 200;
+}
+.spinner {
+  width: 38px; height: 38px; border: 3px solid #333; border-top-color: #f9a825;
+  border-radius: 50%; animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }

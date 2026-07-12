@@ -1,0 +1,74 @@
+.cs-root {
+  position: fixed; inset: 0;
+  background: radial-gradient(ellipse at center, #1a2a1a 0%, #0a0a0f 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Courier New', monospace;
+  z-index: 1000;
+}
+
+.cs-panel {
+  background: rgba(10,10,20,0.95);
+  border: 1px solid #2a3a2a;
+  border-radius: 12px;
+  padding: 40px 48px;
+  width: min(520px, 92vw);
+  box-shadow: 0 0 60px rgba(0,0,0,0.8), 0 0 20px rgba(249,168,37,0.1);
+  display: flex; flex-direction: column; gap: 24px;
+}
+
+.cs-title {
+  font-size: 2rem; color: #f9a825; text-align: center;
+  text-shadow: 0 0 20px rgba(249,168,37,0.5);
+  margin: 0;
+}
+
+.cs-sub {
+  text-align: center; color: #666; font-size: 0.85rem; margin: -16px 0 0;
+}
+
+.cs-section { display: flex; flex-direction: column; gap: 8px; }
+
+.cs-label { color: #aaa; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+
+.cs-input {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid #333;
+  border-radius: 6px;
+  color: #fff;
+  font: 1rem 'Courier New', monospace;
+  padding: 10px 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.cs-input:focus { border-color: #f9a825; }
+
+.cs-err { color: #f44336; font-size: 0.8rem; margin: 0; }
+
+.cs-spawns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.cs-spawn {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.cs-spawn:hover { border-color: #555; background: rgba(255,255,255,0.07); }
+.cs-spawn.active { border-color: #f9a825; background: rgba(249,168,37,0.1); }
+
+.cs-spawn-name { color: #fff; font-size: 0.85rem; font-weight: bold; }
+.cs-spawn-desc { color: #666; font-size: 0.72rem; }
+
+.cs-start {
+  background: #f9a825; color: #000;
+  border: none; border-radius: 8px;
+  padding: 14px; font: bold 1rem 'Courier New', monospace;
+  cursor: pointer; transition: all 0.15s;
+}
+.cs-start:hover { background: #fbc02d; transform: translateY(-1px); }
+.cs-start:active { transform: translateY(0); }
+
+.cs-hint { color: #444; font-size: 0.72rem; text-align: center; margin: 0; }
